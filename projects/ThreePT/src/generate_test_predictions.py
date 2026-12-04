@@ -1,9 +1,9 @@
 """ThreePT: reproduce held-out prediction scores without training.
 
 Run from projects/ThreePT using the original model-development virtual env:
-    python generate_test_predictions.py
+    python src/generate_test_predictions.py
 To also compare against the previously delivered CSV:
-    python generate_test_predictions.py --reference test_predictions.csv
+    python src/generate_test_predictions.py --reference test_predictions.csv
 
 The team ZIP's data/ and outputs/ must already be in the project folder.
 This is the native Pipeline.predict_proba reproduction, not the original
