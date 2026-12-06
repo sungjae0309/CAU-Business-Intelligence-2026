@@ -17,6 +17,5 @@ open_same_type_zip and keeps the other inputs and LightGBM configuration.
 
 Overall validation AP favors LightGBM, heating AP and weekly combined top-50
 hits favor Random Forest. These fixed-setting comparisons are not a broad
-hyperparameter search. See README for validation numbers and evaluation_handoff.md
-for ranking definitions. Final test scoring, team scenario selection, cross-machine
-reproduction and the demo video remain pending.
+hyperparameter search. See README for validation and test numbers and evaluation_handoff.md
+for ranking definitions. The final model is LightGBM, chosen by validation Recall@10%.

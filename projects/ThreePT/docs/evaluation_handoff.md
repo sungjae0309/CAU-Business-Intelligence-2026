@@ -4,7 +4,8 @@ Run `prepare_handoff.py` then `evaluate_budgets.py` after model training.
 All outputs are local and ignored. The handoff contains validation requests,
 labels, scores, metadata and source/artifact hashes. Do not publish it.
 
-Validation is 2024 H1; training is 2023. Test scoring is pending.
+Validation is 2024 H1; training is 2023. Test scores (2024 H2) come from
+src/generate_test_predictions.py and are evaluated in notebooks/final_evaluation.ipynb.
 Rows are individual requests, including all channels. No case deduplication.
 Ranking uses score descending, created_date ascending, unique_key ascending.
 Budgets are 10, 50 or ceil(10% of each weekly cohort). If fewer requests exist,

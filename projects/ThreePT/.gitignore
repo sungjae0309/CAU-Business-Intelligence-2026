@@ -1,4 +1,4 @@
-# data files are too large for GitHub (share them on Google Drive)
+# data files are too large for GitHub (shared on the team Notion page)
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep

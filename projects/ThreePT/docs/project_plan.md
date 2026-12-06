@@ -1,4 +1,4 @@
-# ThreePT · Project plan (from the Week 12 proposal)
+# ThreePT: Project plan (from the Week 12 proposal)
 
 This file is the single source of truth for what we decided in the proposal.
 Update it when a decision changes, and note the date.
@@ -77,8 +77,8 @@ so the staff in charge can look at them first.
 
 | Name | Role |
 | --- | --- |
-| 이성재 (Lead) | Schedule and meetings, data collection, presentation |
-| 정민교 | Implementation: models and demo |
+| 이성재 (Lead) | Schedule and meetings, data collection, proposal presentation |
+| 정민교 | Implementation: models and demo, final presentation |
 | 윤하울 | Analysis: evaluation and results |
 | All | Report, weekly cross-review |
 
@@ -95,7 +95,7 @@ so the staff in charge can look at them first.
 ## Status log
 
 - 2026-11-24: Data collection started. Type counts for 2023–2024:
-  HEAT/HOT WATER 494,259 · Noise - Residential 677,749 · Street Condition 135,251.
+  HEAT/HOT WATER 494,259, Noise - Residential 677,749, Street Condition 135,251.
   Sample check: missing values are mostly in Street Condition
   (location_type 65.3%, latitude/longitude 28.5%, closed_date 1.2%).
 - 2026-11-24: Data collection done. 1,307,259 rows in 24 monthly files.
@@ -104,8 +104,8 @@ so the staff in charge can look at them first.
 - 2026-11-24: Model dataset built with `src/build_dataset.py` → `data/processed/dataset.parquet`, 1,298,122 rows.
   Open requests (2+ years open at collection) labeled as long delay. Removed: 104 "Closed" without closed_date,
   8,902 closed in the same second. Rows without a location stay; nearby features are empty for them.
-  Train-period top 10% limits: HEAT/HOT WATER 81.5 h · Noise - Residential 3.2 h · Street Condition 186.9 h.
-  Long-delay rate in test (2024 H2): HEAT 15.2% · Noise 28.8% · Street 12.4% (train 10% each).
+  Train-period top 10% limits: HEAT/HOT WATER 81.5 h, Noise - Residential 3.2 h, Street Condition 186.9 h.
+  Long-delay rate in test (2024 H2): HEAT 15.2%, Noise 28.8%, Street 12.4% (train 10% each).
   Details in `docs/dataset_summary.md`.
 - 2026-11-24: Decision: Noise - Residential left out of the model. Most noise requests close within an hour,
   none stay open, and its top 10% limit is only 3.2 h, which does not match "left behind" requests.
@@ -114,7 +114,7 @@ so the staff in charge can look at them first.
 
 ## Open questions
 
-- Long-delay label: top 10% per type, or the city's time limit?
+- Long-delay label: decided on top 10% per type (2023), see status log 2026-11-24.
 
 ## Implementation update 2026-11-30
 
@@ -128,3 +128,16 @@ so the staff in charge can look at them first.
   is a same-100m-cell chain with gaps at most seven days, not exact incident identity.
 - Final model, review budget, evaluation unit and 2024 H2 test scoring are pending.
 - No operational improvement or fairness claim is established by the validation scores.
+
+## Final evaluation 2026-12-06
+
+- 2026-11-29 (meeting 2): primary metric changed from weekly Recall@50 to weekly Recall@10%,
+  because weekly volume changes a lot. Precision@K (10, 50, 100, 200) and Recall@N% (5, 10, 20) are reported.
+  A third baseline was added: 2023 long-delay rate by type and ZIP.
+- 2026-12-03: baseline and final evaluation notebooks and test scoring script added (윤하울).
+- Final model: LightGBM, highest validation Recall@10% (30.7%). Evaluation unit: individual request.
+- Test (2024 H2), scored once: LightGBM Recall@10% 18.0%; historical delay 13.9%, oldest 9.7%, count 8.1%.
+- The proposal success target (+10 points weekly Recall@50 over the better of count and oldest) is not met: +4.4 points.
+- Heating long-delay rate moved from 4.0% (2024 H1) to 15.2% (2024 H2); street stayed near 12%.
+  This explains most of the drop from validation to test and is reported as a limitation.
+- 2026-12-06 (meeting 3): final presentation by 정민교, since the proposal was presented by 이성재.
